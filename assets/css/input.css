@@ -8,6 +8,8 @@
     .faq-content {
       display: grid;
       grid-template-rows: 0fr;
+      min-height: 0;
+      overflow: hidden;
       transition: grid-template-rows 0.25s ease;
     }
     .faq-item[data-open="true"] .faq-content {
@@ -15,6 +17,7 @@
     }
     .faq-inner {
       overflow: hidden;
+      min-height: 0;
     }
     .faq-chevron {
       transition: transform 0.25s ease;

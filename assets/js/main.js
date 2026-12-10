@@ -115,11 +115,16 @@
 
 
 
-      // Acordeão FAQ
+      // Acordeão FAQ (exclusivo: abrir uma fecha as outras)
+      const faqItems = document.querySelectorAll('.faq-item');
       document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
         trigger.addEventListener('click', function () {
           const item = trigger.closest('.faq-item');
           const isOpen = item.getAttribute('data-open') === 'true';
+          faqItems.forEach(function (other) {
+            other.setAttribute('data-open', 'false');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
           item.setAttribute('data-open', String(!isOpen));
           trigger.setAttribute('aria-expanded', String(!isOpen));
         });
